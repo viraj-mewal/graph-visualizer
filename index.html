@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graph Visualizer</title>
+<meta name="description" content="Graph and tree visualizer for competitive programming.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<aside>
+  <h1>Graph visualizer</h1>
+
+  <section>
+    <h2>Input</h2>
+    <div class="row">
+      <select id="format" aria-label="Input format">
+        <option value="edges">Edge list</option>
+        <option value="parent">Parent array</option>
+        <option value="matrix">Adjacency matrix</option>
+        <option value="level">Binary tree array (LeetCode)</option>
+        <option value="trie">Trie from words</option>
+      </select>
+      <select id="example" aria-label="Load an example">
+        <option value="">Load example…</option>
+        <option value="tree">Rooted tree</option>
+        <option value="dag">Weighted directed graph</option>
+        <option value="binary">Binary tree</option>
+        <option value="trie">Trie</option>
+      </select>
+    </div>
+    <textarea id="text" spellcheck="false" aria-label="Graph input"></textarea>
+    <label id="headerRow"><input type="checkbox" id="header"> First line is <code>n</code> or <code>n m</code></label>
+    <p class="hint" id="help"></p>
+    <p class="warn" id="warn" role="status"></p>
+    <div class="row"><button id="copy">Copy input</button><button id="undo">Undo canvas edit</button></div>
+  </section>
+
+  <section>
+    <h2>View</h2>
+    <div class="seg" id="views">
+      <button data-v="free">Free</button><button data-v="rooted">Rooted</button><button data-v="binary">Binary</button><button data-v="levels">Levels</button>
+    </div>
+    <div class="row">
+      <label style="flex:1;min-width:0">Root <input type="text" id="root" placeholder="auto"></label>
+      <label><input type="checkbox" id="bands"> Level bands</label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="directed"> Directed</label>
+      <label><input type="checkbox" id="weighted"> Weighted</label>
+      <label><input type="checkbox" id="valuesOn"> Node values</label>
+    </div>
+    <div id="valuesBox" hidden>
+      <input type="text" id="values" placeholder="5 3 8 1 …" aria-label="Node values in node order">
+      <p class="hint">One per node, in node order (1, 2, 3…). Use - to skip one.</p>
+    </div>
+    <label>Colour
+      <select id="color">
+        <option value="none">None</option><option value="branch">By branch</option><option value="level">By level</option>
+        <option value="comp">By component</option><option value="bip">Bipartite check</option>
+      </select>
+    </label>
+  </section>
+
+  <section>
+    <h2>Traversal</h2>
+    <div class="row">
+      <select id="algo" aria-label="Algorithm"><option value="bfs">BFS</option><option value="dfs">DFS</option></select>
+      <label>from <input type="text" id="start" placeholder="first" style="width:70px"></label>
+      <button id="run">Run</button><button id="reset">Reset</button>
+    </div>
+    <p class="hint" id="order" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Selected</h2>
+    <p class="hint" id="noSel">Click a node or an edge. Double-click a node to make it the root.</p>
+    <dl id="info"></dl>
+    <div class="row" id="selActions" hidden>
+      <button id="mkRoot">Make root</button>
+      <label id="wRow">Weight <input type="text" id="wInput" style="width:80px"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Graph facts</h2>
+    <dl id="facts"></dl>
+    <pre id="levelText"></pre>
+  </section>
+</aside>
+
+<main>
+  <div class="bar">
+    <button data-t="move" aria-pressed="true" title="Drag nodes or pan (V)">Move</button>
+    <button data-t="node" title="Click to add a node (N)">+ Node</button>
+    <button data-t="edge" title="Drag from one node to another (E)">+ Edge</button>
+    <button data-t="del" title="Click a node or edge to delete it (D)">Delete</button>
+    <span class="sp"></span>
+    <button id="relayout">Re-layout</button><button id="fit">Fit</button><button id="download">Download SVG</button>
+  </div>
+  <svg id="svg" aria-label="Graph drawing"><g id="world"></g></svg>
+  <div id="msg"></div>
+</main>
+</div>
+
+<script src="js/parser.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/state.js"></script>
+<script src="js/app.js"></script>
+<script src="js/force.js"></script>
+<script src="js/render.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/pointer.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/traversal.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
